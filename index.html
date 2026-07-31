@@ -1,152 +1,329 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
+
 <head>
-  <title>Cek Presen BPW</title>
-  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Presensi</title>
 
-  <!-- FAVICON -->
-  <link rel="icon" href="cekpresen.png" type="image/png">
+    <style>
+        /* =========================
+           RESET & BASIC
+        ========================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        body {
+            font-family: Roboto, Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+        }
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      padding: 20px;
-      margin: 0;
-      background: #f4f4f4;
-    }
+        /* =========================
+           HEADER
+        ========================= */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: #1565c0;
+            color: white;
+            padding: 16px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+        }
 
-    .container {
-      max-width: 400px;
-      margin: auto;
-      background: white;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    }
+        /* =========================
+           CONTAINER & CARD
+        ========================= */
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 12px;
+        }
 
-    h2 {
-      text-align: center;
-    }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, .08);
+        }
 
-    label {
-      font-weight: bold;
-    }
+        /* =========================
+           SEARCH & INPUT
+        ========================= */
+        input {
+            width: 100%;
+            padding: 13px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-size: 16px;
+            margin-bottom: 14px;
+            outline: none;
+        }
 
-    input {
-      width: 100%;
-      padding: 12px;
-      margin-top: 5px;
-      margin-bottom: 15px;
-      font-size: 16px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-    }
+        input:focus {
+            border-color: #1565c0;
+            box-shadow: 0 0 0 2px rgba(21, 101, 192, .15);
+        }
 
-    button {
-      width: 100%;
-      padding: 14px;
-      font-size: 16px;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      margin-top: 10px;
-    }
+        .search {
+            margin-bottom: 10px;
+        }
 
-    .kirim {
-      background: #28a745;
-      color: white;
-    }
+        /* =========================
+           TABLE
+        ========================= */
+        .table-wrap {
+            overflow: auto;
+            max-height: 500px;
+            border-radius: 10px;
+        }
 
-    .kirim:hover {
-      background: #218838;
-    }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
 
-    .link-btn {
-      background: #007bff;
-      color: white;
-    }
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
 
-    .link-btn:hover {
-      background: #0056b3;
-    }
+        th {
+            background: #1565c0;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
 
-    #status {
-      text-align: center;
-      margin-top: 15px;
-    }
-  </style>
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        /* =========================
+           LOADING & SNACKBAR
+        ========================= */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .spinner {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 4px solid #ddd;
+            border-top-color: #1565c0;
+            animation: spin 1s linear infinite;
+            margin: auto;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .snackbar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 20px;
+            display: none;
+            z-index: 100;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* =========================
+           DARK MODE
+        ========================= */
+        @media(prefers-color-scheme:dark) {
+            body {
+                background: #0f172a;
+                color: white;
+            }
+
+            .card {
+                background: #1e293b;
+            }
+
+            input {
+                background: #334155;
+                color: white;
+                border-color: #475569;
+            }
+
+            td {
+                color: white;
+            }
+
+            tr:nth-child(even) {
+                background: #334155;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="container">
-  <h2>Cek Presen BPW</h2>
+    <div class="header">
+        Cek Presensi
+    </div>
 
-  <label>Dari:</label>
-  <input type="datetime-local" id="dari">
+    <div class="container">
 
-  <label>Sampai:</label>
-  <input type="datetime-local" id="sampai">
+        <!-- DATA TABLE CARD -->
+        <div class="card">
+            <input class="search" id="cari" type="text" placeholder="🔍 Cari QRcode atau Waktu Input" oninput="filterData()">
 
-  <button class="kirim" onclick="kirimData()">Kirim</button>
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Memuat data...</p>
+            </div>
 
-  <p id="status"></p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>QRcode</th>
+                            <th>Waktu Input</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelData"></tbody>
+                </table>
+            </div>
+        </div>
 
-  <!-- Tombol ke tiny.cc -->
-  <button class="link-btn" onclick="bukaLink()">
-    Lihat Rekap Presensi
-  </button>
-</div>
+    </div>
 
-<script>
-function formatTanggal(tanggal) {
-  let d = new Date(tanggal);
+    <!-- SNACKBAR -->
+    <div class="snackbar" id="snackbar"></div>
 
-  let day = String(d.getDate()).padStart(2, '0');
-  let month = String(d.getMonth() + 1).padStart(2, '0');
-  let year = d.getFullYear();
+    <script>
+        // =========================
+        // KONFIGURASI API
+        // =========================
+        const API = "https://script.google.com/macros/s/AKfycbzkXuFDaEbVXgxNeumxh3Ytab_4TaQgrasX2EzewUCgu8ckGL5gaKnDM8rRVaNurhtQ/exec";
 
-  let hours = String(d.getHours()).padStart(2, '0');
-  let minutes = String(d.getMinutes()).padStart(2, '0');
-  let seconds = String(d.getSeconds()).padStart(2, '0');
+        let semuaData = [];
 
-  return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
-}
+        // =========================
+        // INITIALIZATION
+        // =========================
+        document.addEventListener("DOMContentLoaded", function () {
+            loadData();
+        });
 
-function kirimData() {
-  let dari = document.getElementById("dari").value;
-  let sampai = document.getElementById("sampai").value;
+        // =========================
+        // AMBIL DATA FROM SERVER
+        // =========================
+        async function loadData() {
+            tampilLoading(true);
 
-  if (!dari || !sampai) {
-    alert("Isi kedua field!");
-    return;
-  }
+            try {
+                const response = await fetch(API + "?action=list");
+                semuaData = await response.json();
+                tampilTabel(semuaData);
+            } catch (e) {
+                snackbar("Gagal mengambil data");
+                console.error(e);
+            }
 
-  let data = {
-    dari: formatTanggal(dari),
-    sampai: formatTanggal(sampai)
-  };
-  
-  fetch("https://script.google.com/macros/s/AKfycbzxVNhHK4UQ0XtVvIb0CKrzno-YZ68k71isIwLJOYom0CPdHm4rXA3JlA0xITQt45Kt9Q/exec", {
-    method: "POST",
-    body: JSON.stringify(data)
-  })
-  .then(res => res.text())
-  .then(res => {
-    document.getElementById("status").innerText = "Berhasil kirim! silahkan Lihat Rekap Presensi";
-  })
-  .catch(err => {
-    document.getElementById("status").innerText = "Gagal!";
-  });
-}
+            tampilLoading(false);
+        }
 
-function bukaLink() {
-  window.open("https://docs.google.com/spreadsheets/d/1WHLZ9z75Aan5FRErPj-Pxfzurr7F-WWJ1CDmqECZ60I/edit?gid=0#gid=0", "_blank");
-}
+        // =========================
+        // TAMPIL TABEL
+        // =========================
+        function tampilTabel(data) {
+            let html = "";
 
-</script>
+            if (!Array.isArray(data) || data.length === 0) {
+                html = `
+                <tr>
+                    <td colspan="2" style="text-align:center">Tidak ada data</td>
+                </tr>`;
+            } else {
+                data.forEach(function (r) {
+                    let qrcode = aman(r.qrcode || r.pengguna || "");
+                    let waktu = aman(r.waktu || r.timestamp || r.konfirmasi || "-");
+
+                    html += `
+                    <tr>
+                        <td><b>${qrcode}</b></td>
+                        <td>${waktu}</td>
+                    </tr>`;
+                });
+            }
+
+            document.getElementById("tabelData").innerHTML = html;
+        }
+
+        // =========================
+        // FILTER PENCARIAN
+        // =========================
+        function filterData() {
+            let keyword = document.getElementById("cari").value.toLowerCase();
+
+            let hasil = semuaData.filter(function (r) {
+                let qrcode = (r.qrcode || r.pengguna || "").toLowerCase();
+                let waktu = (r.waktu || r.timestamp || r.konfirmasi || "").toLowerCase();
+
+                return (
+                    qrcode.includes(keyword) ||
+                    waktu.includes(keyword)
+                );
+            });
+
+            tampilTabel(hasil);
+        }
+
+        // =========================
+        // UTILITAS
+        // =========================
+        function tampilLoading(status) {
+            document.getElementById("loading").style.display = status ? "block" : "none";
+        }
+
+        function snackbar(text) {
+            let s = document.getElementById("snackbar");
+            s.innerHTML = text;
+            s.style.display = "block";
+
+            setTimeout(function () {
+                s.style.display = "none";
+            }, 3000);
+        }
+
+        function aman(text) {
+            if (!text) return "";
+            return text
+                .toString()
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+    </script>
 </body>
+
 </html>
