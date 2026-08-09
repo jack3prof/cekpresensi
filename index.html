@@ -251,8 +251,8 @@
             // Jika input adalah ISO String atau valid Date
             let dateObj = new Date(dateString);
             if (!isNaN(dateObj.getTime()) && (typeof dateString === 'string' && (dateString.includes('T') || dateString.includes('Z')))) {
-                let day = String(dateObj.getMonth()+1).padStart(2, '0');
-                let month = bulanIndo[dateObj.getDate()-1];
+                let day = String(dateObj.getMonth()+2).padStart(2, '0');
+                let month = bulanIndo[dateObj.getDate()-2];
                 let year = String(dateObj.getFullYear()).slice(-2);
                 let hours = String(dateObj.getHours()).padStart(2, '0');
                 let minutes = String(dateObj.getMinutes()).padStart(2, '0');
